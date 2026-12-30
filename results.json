@@ -1,0 +1,77 @@
+{
+  "checks": {
+    "fit": {
+      "rows": 401567,
+      "positives": 14001,
+      "missing": 4758058,
+      "repeated_feature_rows": 42371
+    },
+    "validation": {
+      "rows": 70865,
+      "positives": 2598,
+      "missing": 808145,
+      "repeated_feature_rows": 5550,
+      "seen_feature_rows": 7286
+    },
+    "test": {
+      "rows": 118108,
+      "positives": 4064,
+      "missing": 1322375,
+      "repeated_feature_rows": 12364,
+      "seen_feature_rows": 13279
+    }
+  },
+  "validation": {
+    "logistic": {
+      "alerts": 817,
+      "caught": 544,
+      "false_alerts": 273,
+      "missed": 2054,
+      "precision": 0.6658506731946144,
+      "recall": 0.20939183987682833,
+      "average_precision": 0.35375340785690346,
+      "roc_auc": 0.8254033180612559
+    },
+    "histogram": {
+      "alerts": 817,
+      "caught": 698,
+      "false_alerts": 119,
+      "missed": 1900,
+      "precision": 0.8543451652386781,
+      "recall": 0.2686682063125481,
+      "average_precision": 0.5353301347649092,
+      "roc_auc": 0.9005675486279798
+    }
+  },
+  "test": {
+    "logistic": {
+      "alerts": 1362,
+      "caught": 654,
+      "false_alerts": 708,
+      "missed": 3410,
+      "precision": 0.4801762114537445,
+      "recall": 0.1609251968503937,
+      "average_precision": 0.26672246875919525,
+      "roc_auc": 0.8171678393848265
+    },
+    "histogram": {
+      "alerts": 1362,
+      "caught": 1096,
+      "false_alerts": 266,
+      "missed": 2968,
+      "precision": 0.8046989720998532,
+      "recall": 0.26968503937007876,
+      "average_precision": 0.45497607753395636,
+      "roc_auc": 0.8869491152675705
+    }
+  },
+  "selected_by_validation_ap": "histogram",
+  "random_review_expectation": {
+    "alerts": 1362,
+    "expected_caught": 46.86530971653063,
+    "precision": 0.034409184813899145,
+    "recall": 0.01153181833576049
+  },
+  "raw_missing_cells": 95566686,
+  "predictor_count_before_transform": 38
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="362" viewBox="0 0 900 362" role="img">
+<title>Historical test comparison at 1,362 alerts per model</title>
+<rect width="900" height="362" rx="15" fill="#102d3a"/>
+<g font-family="system-ui, sans-serif" fill="white">
+<text x="32" y="36" font-size="16" fill="#84e0cd">HISTORICAL TEST  /  118,108 TRANSACTIONS  /  4,064 FRAUDS</text>
+<text x="32" y="83" font-size="30" font-weight="bold">145 more fraud cases at the same review volume</text>
+<text x="32" y="128" font-size="19">Logistic regression</text>
+<text x="868" y="128" text-anchor="end" font-size="17">Precision 73.9%   /   Recall 24.8%</text>
+<rect x="32" y="140" width="836" height="37" fill="#ffc182"/>
+<rect x="32" y="140" width="617" height="37" fill="#84e0cd"/>
+<text x="47" y="165" font-size="18" fill="#102d3a">1,006 frauds caught</text>
+<text x="758.5" y="164" text-anchor="middle" font-size="14" fill="#102d3a">356 false alerts</text>
+<text x="32" y="213" font-size="19">XGBoost</text>
+<text x="868" y="213" text-anchor="end" font-size="17">Precision 84.5%   /   Recall 28.3%</text>
+<rect x="32" y="225" width="836" height="37" fill="#ffc182"/>
+<rect x="32" y="225" width="706" height="37" fill="#84e0cd"/>
+<text x="47" y="250" font-size="18" fill="#102d3a">1,151 frauds caught</text>
+<text x="803.0" y="249" text-anchor="middle" font-size="14" fill="#102d3a">211 false alerts</text>
+<text x="32" y="306" font-size="18">False alerts fell by 40.7%. XGBoost still missed 2,913 frauds.</text>
+<text x="32" y="335" font-size="15" fill="#bfd2da">Logistic cutoff 0.50 compared with the top 1,362 XGBoost scores. Saved run only.</text>
+</g></svg>

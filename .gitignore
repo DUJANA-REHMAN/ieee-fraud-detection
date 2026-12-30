@@ -1,0 +1,9 @@
+*
+!/.gitignore
+!/README.md
+!/historical.py
+!/historical.svg
+!/requirements.txt
+!/results.json
+!/test_train.py
+!/train.py
