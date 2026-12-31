@@ -82,6 +82,12 @@ nav button{font-size:13px;padding:8px 11px}
 @media(min-width:801px){.small-note{display:none}}
 @media(max-width:430px){.fields{grid-template-columns:1fr}header{font-size:13px}.inputs{padding:16px}.hint{font-size:13px}.intro{padding:14px 0}.eyebrow{font-size:11px}}
 @media(max-height:540px){.readout,.result{position:static}}
+@media(min-width:801px) and (max-width:1050px){
+.readout{padding:24px 20px}
+svg{width:65px;top:-19px}
+#value{font-size:clamp(38px,4.8vw,50px)}
+}
+@media(max-width:355px){svg{width:52px}#value{font-size:34px}}
 </style>
 </head>
 <body>
@@ -297,8 +303,10 @@ function update() {
   const display = x => price ? usd.format(x) : (100*x).toFixed(2) + (pct ? "%" : " / 100");
   $("value").textContent = display(value);
   if (initial == null) initial = value;
-  const change = Math.abs(initial-value);
-  const amount = price ? usd.format(change) : (100*change).toFixed(2) + (pct ? " percentage points" : " points");
+  // Compare the displayed numbers so a rounded change agrees with the screen.
+  const rounded = x => price ? Math.round(x) : Number((100*x).toFixed(2));
+  const change = Math.abs(rounded(initial) - rounded(value));
+  const amount = price ? usd.format(change) : change.toFixed(2) + (pct ? " percentage points" : " points");
   $("delta").textContent = display(value) === display(initial)
     ? config.names[current] + " · Change a field to compare"
     : amount + (value > initial ? " above " : " below ") + config.names[current];

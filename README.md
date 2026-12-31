@@ -1,5 +1,11 @@
 # IEEE fraud detection
 
+[**Try the live demo**](https://dujana-rehman.github.io/ieee-fraud-detection/)
+
+Pick a fictional payment and change the amount or card type. A higher score means the model would put it closer to the front of the review queue. Open **Extra signals** to see what else changes between examples.
+
+The demo uses the 38-input gradient boosting model from the new benchmark. Its 0-100 score is for ranking. It cannot confirm fraud or decide whether a real payment should go through. The historical XGBoost comparison is separate.
+
 **How many fraud cases can a team catch with 1,362 reviews?**
 
 On the latest 118,108 transactions, histogram gradient boosting caught **1,096 of 4,064 fraud cases**. That is **442 more** than logistic regression at the same workload. Four in five alerts were correct. The review limit still left 2,968 frauds undetected.
@@ -63,3 +69,17 @@ To include XGBoost, install it with `python -m pip install xgboost==3.4.1` and r
 The historical validation split was random within training. The new benchmark uses time order. Its score can differ even with the same test count. A matching count alone cannot prove identical rows. Anonymous features require an availability audit before live use. Repeated customers, time drift and delayed labels may affect future results. No money saved is inferred from alert counts.
 
 [test_train.py](test_train.py) checks the time boundaries, label alignment after shuffling, invalid inputs, unknown categories, ranking and saved arithmetic. [historical.py](historical.py) regenerates the SVG on standard output with no dataset. No transaction rows, model binaries or individual predictions are included.
+
+## Run the demo locally
+
+Open [index.html](index.html) in a browser with [model.js](model.js) and [predict.js](predict.js) in the same folder. The model runs on the device. Form values stay there. The site includes fitted trees and preprocessing parameters. It has no database or prediction service.
+
+To rebuild the demo, follow the data and Python setup above and install Node.js (tested with version 24). In a working copy, run the following command.
+
+```sh
+python build_demo.py ../private/train_transaction.csv
+```
+
+[build_demo.py](build_demo.py) refits the selected model and checks the JavaScript output against Python on 1,200 evenly spaced test payments before replacing `model.js`. The exported model passed this check. Keep the input data outside version control.
+
+This is a learning project. AI tools helped with implementation, testing and deployment.
