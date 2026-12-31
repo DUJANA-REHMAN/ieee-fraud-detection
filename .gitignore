@@ -7,3 +7,7 @@
 !/results.json
 !/test_train.py
 !/train.py
+!/index.html
+!/predict.js
+!/model.js
+!/build_demo.py
