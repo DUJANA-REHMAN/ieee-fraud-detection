@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Which payments would you review first? Explore a trained model with fictional examples.">
+<title>Fraud review · Dujana Rehman</title>
+<style>
+:root{--ink:#142e3f;--light:#96e4ed;--tone:#116573;--wash:#e7f5f6;--rule:#dadfdf;--muted:#515f66}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f8f6;color:#172930;font:16px/1.5 system-ui,-apple-system,sans-serif}
+main,header,footer{width:min(1060px,92%);margin:auto}
+header,footer,.row,.brand,nav,.out-head,.stat{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{font-size:14px;padding:19px 0}
+header{border-bottom:1px solid var(--rule)}
+.brand{font-weight:650;letter-spacing:-.02em}
+.brand b{background:var(--ink);color:var(--light);padding:6px 8px;border-radius:9px;letter-spacing:-.06em}
+a{color:var(--tone);font-weight:620;text-underline-offset:4px}
+header a{text-decoration:none}
+a:hover{text-decoration:underline}
+.intro{padding:32px 0 26px}
+.eyebrow{font-weight:720;font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--tone)}
+h1,h2,p{margin:0}
+h1{font:normal clamp(38px,5vw,62px)/1.1 Georgia,serif;letter-spacing:-.045em;color:var(--ink);margin:9px 0}
+.intro p{font-size:18px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
+.inputs,.evidence,.readout{border-radius:21px}
+.inputs,.evidence{background:#fff;border:1px solid var(--rule);padding:clamp(18px,2.5vw,30px)}
+h2{font-size:21px;letter-spacing:-.04em}
+nav{justify-content:flex-start;flex-wrap:wrap;gap:7px;margin:17px 0 10px}
+button,input,select{font:inherit;min-width:0;color:inherit}
+button,summary,select{cursor:pointer}
+button{font-size:14px;font-weight:600;background:white;padding:9px 14px;border-radius:30px;border:1px solid #cad1d2}
+button:hover,select:hover,input:hover{border-color:var(--tone)}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+#reset{padding:7px 2px;border:0;color:var(--tone);background:transparent}
+#reset:hover{text-decoration:underline}
+.hint,footer,.evidence p{color:var(--muted);font-size:14px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 18px;margin:23px 0}
+label{font-size:14px;font-weight:600;display:flex;flex-direction:column;justify-content:end;gap:6px}
+input,select{font-size:16px;font-weight:400;border:1px solid #bdc9ca;border-radius:9px;height:44px;width:100%;padding:0 10px;background:#fcfdfc}
+:focus-visible{outline:3px solid var(--tone);outline-offset:3px}
+[aria-invalid=true]{border-color:#ad3229;background:#fff3f0}
+details{border-top:1px solid var(--rule);padding-top:17px}
+summary{font-weight:640;color:var(--tone);font-size:15px}
+details p{margin-top:13px}
+details .fields{margin-bottom:0}
+.result{position:sticky;top:20px}
+.readout{background:var(--ink);color:white;padding:26px 30px 30px}
+.out-head{color:var(--light);font-size:15px;font-weight:620;position:relative;margin:6px 0 12px}
+svg{position:absolute;right:0;top:-17px;width:88px}
+#value{font:normal clamp(44px,5vw,64px)/1.18 Georgia,serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+#delta{font-size:14px;color:var(--light);margin:6px 0 21px;min-height:21px}
+.explain{font-size:15px;color:#f2f5f6;border-top:1px solid #ffffff40;padding-top:18px}
+.evidence{margin-top:16px}
+.stat{justify-content:flex-start;flex-wrap:wrap;margin:10px 0 8px;gap:4px 10px;align-items:baseline;font-size:14px}
+.stat b{font-size:30px;letter-spacing:-.04em;color:var(--ink)}
+.tag{font-size:13px;background:var(--wash);color:var(--tone);display:inline-block;padding:5px 11px;border-radius:6px;margin-top:16px;font-weight:620}
+footer{padding:24px 0 32px;flex-wrap:wrap}
+#warning{font-size:14px;color:#9c281f;margin-top:12px}
+#warning:empty{display:none}
+@media(max-width:800px){
+main,header,footer{width:min(94%,580px)}
+header{padding:13px 0}
+.intro{padding:21px 0}
+.intro p{font-size:16px}
+.layout{display:flex;flex-direction:column;gap:14px}
+.inputs,.readout,.evidence{width:100%;border-radius:16px}
+.result{display:contents}
+.readout{order:-1;position:sticky;top:4px;z-index:1;padding:15px 20px;box-shadow:0 3px 15px #17293019}
+.out-head{margin:0 0 3px;font-size:14px}
+svg{top:-4px;width:74px}
+#value{font-size:39px}
+#delta{margin:2px 0 0;font-size:13px}
+.explain{display:none}
+.evidence{margin:0}
+.inputs{scroll-margin-top:185px}
+input,select{scroll-margin-top:185px}
+.fields{gap:14px 10px}
+nav button{font-size:13px;padding:8px 11px}
+}
+@media(min-width:801px){.small-note{display:none}}
+@media(max-width:430px){.fields{grid-template-columns:1fr}header{font-size:13px}.inputs{padding:16px}.hint{font-size:13px}.intro{padding:14px 0}.eyebrow{font-size:11px}}
+@media(max-height:540px){.readout,.result{position:static}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><b>DR</b> Dujana Rehman</div>
+  <a href="https://github.com/DUJANA-REHMAN/ieee-fraud-detection">View on GitHub ↗</a>
+</header>
+<main>
+  <div class="intro">
+    <div class="eyebrow">IEEE-CIS  /  Transaction ranking</div>
+    <h1>Fraud review</h1>
+    <p>Which payments would you review first?</p>
+  </div>
+  <div class="layout">
+    <section class="inputs" aria-labelledby="examples">
+      <div class="row"><h2 id="examples">Try an example</h2><button id="reset">↺ Reset</button></div>
+      <nav aria-label="Fictional examples" id="buttons"></nav>
+      <p class="hint">Use fictional values. This score ranks payments for review. It cannot confirm fraud.</p>
+      <p id="warning" role="alert"></p>
+      <div id="main" class="fields"></div>
+      <details>
+        <summary>Extra signals</summary>
+        <p class="hint">The source hides the precise meaning of these fields. C codes are counts, D codes measure time, and dist codes measure distance. Blank fields use training medians and a missing flag where available. Each example changes some of these values too.</p>
+        <div id="extra" class="fields"></div>
+      </details>
+    </section>
+    <div class="result">
+      <section class="readout" aria-label="Model output">
+        <div class="out-head">Review score
+          <svg viewBox="0 0 120 106" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><g transform="rotate(-10 62 51)"><rect x="9" y="20" rx="8" width="84" height="55"/><path d="M9 32h84v9H9M21 60h12m6 0h12M21 66h23"/><circle cx="87" cy="69" r="19" fill="var(--ink)"/><path d="m100 84 13 14M78 69l6 6 11-12"/></g></svg>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <div id="value">—</div><p id="delta">Loading model…</p>
+        </div>
+        <p class="explain">Higher scores move up the review queue. The score ranks payments and does not give a verified chance of fraud. Never use it to block a payment.</p>
+      </section>
+      <section class="evidence" aria-label="Model evaluation">
+        <div class="eyebrow">Test results</div>
+        <div class="stat"><b>80.47%</b> precision</div>
+        <p>Of the 1,362 highest scores on the last 118,108 payments, 1,096 were frauds. That caught 26.97% of all frauds in the test set.</p>
+        <span class="tag">Gradient boosting</span>
+      </section>
+      <p class="small-note hint">Higher scores move up the review queue. The score ranks payments and does not give a verified chance of fraud. Never use it to block a payment.</p>
+    </div>
+  </div>
+</main>
+<footer><span>Runs in your browser. Your inputs stay on this page.</span><a href="https://github.com/DUJANA-REHMAN/ieee-fraud-detection#readme">How the model works ↗</a></footer>
+<noscript>Enable JavaScript to run the model.</noscript>
+<script src="./model.js"></script>
+<script src="./predict.js"></script>
+<script>
+"use strict";
+const config = {
+  "fields": [
+    [
+      "TransactionAmt",
+      "Amount ($)",
+      0,
+      50000,
+      "any"
+    ],
+    [
+      "ProductCD",
+      "Product code"
+    ],
+    [
+      "card4",
+      "Card network"
+    ],
+    [
+      "card6",
+      "Card type"
+    ],
+    [
+      "P_emaildomain",
+      "Buyer email provider"
+    ],
+    [
+      "R_emaildomain",
+      "Recipient email provider"
+    ],
+    [
+      "M4",
+      "Match code"
+    ]
+  ],
+  "advanced": [],
+  "labels": {
+    "american express": "American Express",
+    "mastercard": "Mastercard",
+    "visa": "Visa",
+    "discover": "Discover",
+    "charge card": "Charge card",
+    "credit": "Credit",
+    "debit": "Debit",
+    "debit or credit": "Debit or credit"
+  },
+  "names": [
+    "Everyday debit",
+    "Online order",
+    "Larger payment"
+  ],
+  "sets": [
+    [
+      48.5,
+      "W",
+      "visa",
+      "debit",
+      "gmail.com",
+      "missing",
+      "M0"
+    ],
+    [
+      124,
+      "C",
+      "mastercard",
+      "credit",
+      "hotmail.com",
+      "hotmail.com",
+      "missing"
+    ],
+    [
+      840,
+      "R",
+      "visa",
+      "credit",
+      "missing",
+      "gmail.com",
+      "M2"
+    ]
+  ],
+  "extras": [
+    {
+      "C1": 1,
+      "C2": 1,
+      "C11": 1,
+      "C13": 2,
+      "C14": 1,
+      "D1": 14,
+      "D15": 20,
+      "dist1": 8
+    },
+    {
+      "C1": 4,
+      "C2": 7,
+      "C7": 3,
+      "C12": 4,
+      "C13": 1,
+      "C14": 1,
+      "D1": 0,
+      "D15": 1
+    },
+    {
+      "C1": 14,
+      "C2": 18,
+      "C7": 7,
+      "C12": 5,
+      "C14": 1,
+      "C13": 1,
+      "D1": 1,
+      "D15": 1
+    }
+  ]
+};
+const $ = id => document.getElementById(id);
+const controls = {};
+const usd = new Intl.NumberFormat("en-US", {style:"currency",currency:"USD",maximumFractionDigits:0});
+let initial, current;
+
+function addField([key, title, min, max, step=1, optional=false], section) {
+  const label = document.createElement("label");
+  label.textContent = title;
+  const menu = model.choices[key];
+  const field = document.createElement(menu ? "select" : "input");
+  if (menu) {
+    for (const value of Object.keys(menu)) {
+      const name = config.labels[key]?.[value] ?? config.labels[value] ?? (value === "missing" ? "Unknown" : value);
+      field.add(new Option(name, value));
+    }
+  } else {
+    Object.assign(field, {type:"number", min, max, step, required:!optional});
+    if (optional) field.placeholder = "Unknown";
+  }
+  field.id = key;
+  field.addEventListener("input", update);
+  label.append(field);
+  $(section).append(label);
+  controls[key] = {field, title};
+}
+
+function update() {
+  const data = {};
+  let issue;
+  for (const [key, {field, title}] of Object.entries(controls)) {
+    const bad = !field.validity.valid;
+    field.setAttribute("aria-invalid", String(bad));
+    if (bad && !issue) {
+      const unit = field.step === "1" ? "a whole number" : "a number";
+      issue = title + " needs " + unit + " from " + field.min + " to " + field.max + ".";
+    }
+    data[key] = field.type === "number" ? (field.value === "" ? null : field.valueAsNumber) : field.value;
+  }
+  $("warning").textContent = issue || "";
+  if (issue) {
+    $("value").textContent = "—";
+    $("delta").textContent = issue;
+    return;
+  }
+  const value = score(model, data);
+  if (!Number.isFinite(value)) throw Error("Invalid model output");
+  const price = model.kind === "price";
+  const pct = model.kind === "forest";
+  const display = x => price ? usd.format(x) : (100*x).toFixed(2) + (pct ? "%" : " / 100");
+  $("value").textContent = display(value);
+  if (initial == null) initial = value;
+  const change = Math.abs(initial-value);
+  const amount = price ? usd.format(change) : (100*change).toFixed(2) + (pct ? " percentage points" : " points");
+  $("delta").textContent = display(value) === display(initial)
+    ? config.names[current] + " · Change a field to compare"
+    : amount + (value > initial ? " above " : " below ") + config.names[current];
+}
+
+function selectExample(i) {
+  current = i;
+  initial = null;
+  const keys = [...config.fields, ...config.advanced].map(row => row[0]);
+  const overrides = config.extras?.[i] || {};
+  keys.forEach((key,j) => controls[key].field.value = overrides[key] ?? config.sets[i][j] ?? "");
+  Array.from($("buttons").children).forEach((button,j) => button.setAttribute("aria-pressed",String(i === j)));
+  update();
+}
+
+try {
+  if (model.kind === "boost") {
+    config.advanced = model.numeric.slice(1).map(k => [k,k,k.startsWith("D") ? -1000 : 0,100000,k.startsWith("C") ? 1 : "any",true]);
+  }
+  config.fields.forEach(row => addField(row,"main"));
+  config.advanced.forEach(row => addField(row,"extra"));
+  config.names.forEach((name,i) => {
+    const button = document.createElement("button");
+    button.textContent = name;
+    button.onclick = () => selectExample(i);
+    $("buttons").append(button);
+  });
+  $("reset").onclick = () => selectExample(current);
+  selectExample(0);
+} catch {
+  $("delta").textContent = "The model did not load. Refresh to try again.";
+}
+</script>
+</body>
+</html>
